@@ -13,7 +13,7 @@ FLASK_FUNCS = {
     # المسارات (Routing)
     "مسار_فلاسك": "@app.route",
     "متحكم": "@app.route",
-    "سجل_أضف": "current_app.db.session.add",
+    "سجل_أضف": "_apl_db.session.add",
     
     # تشغيل (Running)
     "شغل": "app.run",
@@ -22,17 +22,11 @@ FLASK_FUNCS = {
     "ابدأ": "app.run",
     
     # الطلب (Request)
-    "طلب_فلاسك": "request",
-    "طلب_جيت": "request.args",
-    "طلب_نموذج": "request.form",
-    "طلب_ملف": "request.files",
-    "طلب_رأس": "request.headers",
-    "طلب_كوكي": "request.cookies",
-    "طلب_جلسة": "session",
-    "طلب_طريقة": "request.method",
-    "طلب_مسار": "request.path",
-    "طلب_عنوان": "request.url",
-    "طلب_أي_بي": "request.remote_addr",
+    "طلب_جيت": "request.args.get",
+    "طلب_نموذج": "request.form.get",
+    "طلب_ملف": "request.files.get",
+    "طلب_رأس": "request.headers.get",
+    "طلب_كوكي": "request.cookies.get",
     
     # الاستجابة (Response)
     "استجابة": "make_response",
@@ -53,17 +47,17 @@ FLASK_FUNCS = {
     
     # الأخطاء (Errors)
     "خطأ": "abort",
-    "خطأ_400": "abort",
-    "خطأ_401": "abort",
-    "خطأ_403": "abort",
-    "خطأ_404": "abort",
-    "خطأ_500": "abort",
+    "خطأ_400": "(lambda *a, **k: abort(400, *a, **k))",
+    "خطأ_401": "(lambda *a, **k: abort(401, *a, **k))",
+    "خطأ_403": "(lambda *a, **k: abort(403, *a, **k))",
+    "خطأ_404": "(lambda *a, **k: abort(404, *a, **k))",
+    "خطأ_500": "(lambda *a, **k: abort(500, *a, **k))",
     "إحباط": "abort",
     "معالج_خطأ": "app.errorhandler",
     "معالج_استثناء": "app.errorhandler",
     
     # الجلسة (Session)
-    "جلسة": "session",
+    "جلسة": "session.get",
     "ضع_جلسة": "session.__setitem__",
     "احذف_جلسة": "session.pop",
     
@@ -73,21 +67,17 @@ FLASK_FUNCS = {
     "اسم_آمن": "secure_filename",
     
     # التخزين المؤقت (Caching)
-    "ذاكرة_مؤقتة": "after_request",
-    "قبل_طلب": "before_request",
-    "بعد_طلب": "after_request",
-    "وسطاء": "before_request",
+    "ذاكرة_مؤقتة": "app.after_request",
+    "قبل_طلب": "app.before_request",
+    "بعد_طلب": "app.after_request",
+    "وسطاء": "app.before_request",
     
     # التكوين (Config)
     "ضبط": "app.config.update",
     "ضع_تكوين": "app.config.__setitem__",
-    "وضع_تصحيح": "app.debug",
-    "مفتاح_سري": "app.secret_key",
     
     # قاعدة البيانات (Database - SQLAlchemy patterns)
-    "قاعدة_فلاسك": "db",
     "جدول": "_apl_flask_db.Model",
-    "نموذج_قاعدة": "_apl_flask_db.Model",
     "استعلام": "_apl_db.session.query",
     "نفذ_فلاسك": "_apl_db.session.commit",
     "أضف_فلاسك": "_apl_db.session.add",
@@ -118,6 +108,28 @@ FLASK_FUNCS = {
 
 FLASK_PATTERN = r"(?<![\w.\u0600-\u06FF])(" + "|".join(sorted(FLASK_FUNCS.keys(), key=len, reverse=True)) + r")\s*\("
 
+# قيم تُكتب بلا أقواس (كائنات وخصائص مش دوال)
+FLASK_CONSTANTS = {
+    "طلب_فلاسك": "request",
+    "طلب_جلسة": "session",
+    "طلب_طريقة": "request.method",
+    "طلب_مسار": "request.path",
+    "طلب_عنوان": "request.url",
+    "طلب_أي_بي": "request.remote_addr",
+    "وضع_تصحيح": "app.debug",
+    "مفتاح_سري": "app.secret_key",
+    "قاعدة_فلاسك": "db",
+    "نموذج_قاعدة": "_apl_flask_db.Model",
+}
+
+FLASK_CONSTANT_PATTERN = r"(?<![\w.\u0600-\u06FF])(" + "|".join(sorted(FLASK_CONSTANTS.keys(), key=len, reverse=True)) + r")(?![\w\u0600-\u06FF])"
+
+FLASK_METHODS = {
+    "احفظ_ملف": "save",
+}
+
+FLASK_METHOD_PATTERN = r"(?<=\.)(" + "|".join(sorted(FLASK_METHODS.keys(), key=len, reverse=True)) + r")\s*\("
+
 # Help text for CLI
 FLASK_HELP = [
     "# === إنشاء التطبيق ===",
@@ -130,7 +142,7 @@ FLASK_HELP = [
     "شغل(منفذ, تصحيح)       - تشغيل الخادم",
     "استمع(المنفذ)           - الاستماع على منفذ",
     "# === التعامل مع الطلب ===",
-    "طلب                       - كائن الطلب",
+    "طلب_فلاسك                - كائن الطلب",
     "طلب_جيت('مفتاح')        - معاملات GET",
     "طلب_نموذج('حقل')        - بيانات النموذج",
     "طلب_ملف('اسم')          - ملف مرفوع",
@@ -143,7 +155,7 @@ FLASK_HELP = [
     "عرض('قالب.html')       - عرض قالب",
     "قالب('قالب.html', **ctx) - عرض قالب مع بيانات",
     "# === الجلسة ===",
-    "جلسة                     - كائن الجلسة",
+    "طلب_جلسة                - كائن الجلسة (أو جلسة('مفتاح') للقراءة)",
     "# === الأخطاء ===",
     "خطأ(رمز)               - إطلاق خطأ",
     "خطأ_404()               - خطأ Not Found",
@@ -151,4 +163,6 @@ FLASK_HELP = [
 
 IMPORT_NAME = "flask"
 IMPORT_CHECK = r"flask\.|(?<![\w.])Flask\("
-IMPORT_STATEMENT = "from flask import Flask, request, jsonify, render_template, redirect, url_for, abort, session, make_response"
+IMPORT_STATEMENT = ("from flask import Flask, request, jsonify, render_template, redirect, url_for, abort, session, make_response, current_app\n"
+                    "from werkzeug.utils import secure_filename\n"
+                    "from werkzeug.security import check_password_hash, generate_password_hash")
