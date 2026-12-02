@@ -27,22 +27,16 @@
 | `خدمة_ويب` | `Flask` | دالة |
 | `مسار_فلاسك` | `@app.route` | دالة |
 | `متحكم` | `@app.route` | دالة |
-| `سجل_أضف` | `current_app.db.session.add` | دالة |
+| `سجل_أضف` | `_apl_db.session.add` | دالة |
 | `شغل` | `app.run` | دالة |
 | `شغل_خدمة` | `app.run` | دالة |
 | `استمع` | `app.run` | دالة |
 | `ابدأ` | `app.run` | دالة |
-| `طلب_فلاسك` | `request` | دالة |
-| `طلب_جيت` | `request.args` | دالة |
-| `طلب_نموذج` | `request.form` | دالة |
-| `طلب_ملف` | `request.files` | دالة |
-| `طلب_رأس` | `request.headers` | دالة |
-| `طلب_كوكي` | `request.cookies` | دالة |
-| `طلب_جلسة` | `session` | دالة |
-| `طلب_طريقة` | `request.method` | دالة |
-| `طلب_مسار` | `request.path` | دالة |
-| `طلب_عنوان` | `request.url` | دالة |
-| `طلب_أي_بي` | `request.remote_addr` | دالة |
+| `طلب_جيت` | `request.args.get` | دالة |
+| `طلب_نموذج` | `request.form.get` | دالة |
+| `طلب_ملف` | `request.files.get` | دالة |
+| `طلب_رأس` | `request.headers.get` | دالة |
+| `طلب_كوكي` | `request.cookies.get` | دالة |
 | `استجابة` | `make_response` | دالة |
 | `استجابة_نص` | `make_response` | دالة |
 | `استجابة_جسون` | `jsonify` | دالة |
@@ -55,31 +49,27 @@
 | `قالب` | `render_template` | دالة |
 | `عرض_قالب` | `render_template` | دالة |
 | `خطأ` | `abort` | دالة |
-| `خطأ_400` | `abort` | دالة |
-| `خطأ_401` | `abort` | دالة |
-| `خطأ_403` | `abort` | دالة |
-| `خطأ_404` | `abort` | دالة |
-| `خطأ_500` | `abort` | دالة |
+| `خطأ_400` | `(lambda *a, **k: abort(400, *a, **k))` | دالة |
+| `خطأ_401` | `(lambda *a, **k: abort(401, *a, **k))` | دالة |
+| `خطأ_403` | `(lambda *a, **k: abort(403, *a, **k))` | دالة |
+| `خطأ_404` | `(lambda *a, **k: abort(404, *a, **k))` | دالة |
+| `خطأ_500` | `(lambda *a, **k: abort(500, *a, **k))` | دالة |
 | `إحباط` | `abort` | دالة |
 | `معالج_خطأ` | `app.errorhandler` | دالة |
 | `معالج_استثناء` | `app.errorhandler` | دالة |
-| `جلسة` | `session` | دالة |
+| `جلسة` | `session.get` | دالة |
 | `ضع_جلسة` | `session.__setitem__` | دالة |
 | `احذف_جلسة` | `session.pop` | دالة |
 | `احفظ_ملف` | `file.save` | دالة |
 | `ملف_آمن` | `secure_filename` | دالة |
 | `اسم_آمن` | `secure_filename` | دالة |
-| `ذاكرة_مؤقتة` | `after_request` | دالة |
-| `قبل_طلب` | `before_request` | دالة |
-| `بعد_طلب` | `after_request` | دالة |
-| `وسطاء` | `before_request` | دالة |
+| `ذاكرة_مؤقتة` | `app.after_request` | دالة |
+| `قبل_طلب` | `app.before_request` | دالة |
+| `بعد_طلب` | `app.after_request` | دالة |
+| `وسطاء` | `app.before_request` | دالة |
 | `ضبط` | `app.config.update` | دالة |
 | `ضع_تكوين` | `app.config.__setitem__` | دالة |
-| `وضع_تصحيح` | `app.debug` | دالة |
-| `مفتاح_سري` | `app.secret_key` | دالة |
-| `قاعدة_فلاسك` | `db` | دالة |
 | `جدول` | `_apl_flask_db.Model` | دالة |
-| `نموذج_قاعدة` | `_apl_flask_db.Model` | دالة |
 | `استعلام` | `_apl_db.session.query` | دالة |
 | `نفذ_فلاسك` | `_apl_db.session.commit` | دالة |
 | `أضف_فلاسك` | `_apl_db.session.add` | دالة |
@@ -100,6 +90,16 @@
 | `تحقق_من_بيانات` | `request.get_json` | دالة |
 | `احصل_على_جسون` | `request.get_json` | دالة |
 | `تأكد_نوع` | `request.is_json` | دالة |
+| `طلب_فلاسك` | `request` | ثابت |
+| `طلب_جلسة` | `session` | ثابت |
+| `طلب_طريقة` | `request.method` | ثابت |
+| `طلب_مسار` | `request.path` | ثابت |
+| `طلب_عنوان` | `request.url` | ثابت |
+| `طلب_أي_بي` | `request.remote_addr` | ثابت |
+| `وضع_تصحيح` | `app.debug` | ثابت |
+| `مفتاح_سري` | `app.secret_key` | ثابت |
+| `قاعدة_فلاسك` | `db` | ثابت |
+| `نموذج_قاعدة` | `_apl_flask_db.Model` | ثابت |
 
 ## الملفات
 
