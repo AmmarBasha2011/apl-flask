@@ -1,12 +1,14 @@
 {
   "name": "flask",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "title": "مكتبة flask للغة APL",
   "description": "كلمات عربية إضافية للغة APL (flask).",
   "entry": "flask_funcs.py",
   "license": "PSF-2.0",
   "python": ">=3.9",
-  "requires": [],
+  "requires": [
+    "flask"
+  ],
   "keywords": [
     "apl",
     "arabic",
