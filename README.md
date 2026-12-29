@@ -1,3 +1,5 @@
+Last updated: 2026-12-02
+
 # مكتبة flask للغة APL
 
 كلمات عربية إضافية للغة APL (flask).
